@@ -3,19 +3,23 @@ Log File Analyzer
 
 A Python command-line tool that analyzes server-style log files and generates a summary report.
 
-The tool reads a log file, validates each line, counts severity levels, identifies malformed lines, finds the most common error message, and saves a timestamped analysis report.
+The tool reads a log file, validates each line, counts severity levels, identifies malformed lines, finds recurring ERROR and CRITICAL messages, supports keyword searching, and saves a timestamped analysis report.
 
 Features
 --------
 
 - Reads server-style log files
 - Parses timestamps, severity levels, and messages
-- Counts INFO, WARNING, and ERROR entries
+- Supports DEBUG, INFO, WARNING, ERROR, and CRITICAL log levels
+- Counts each severity level
 - Detects malformed log lines
 - Finds the most common ERROR message
+- Finds the most common CRITICAL event
 - Reports the first and last valid timestamps
+- Supports keyword search
+- Accepts a custom log file path from the command line
 - Saves timestamped analysis reports automatically
-- Includes a sample log file for testing
+- Includes a sample log file and example output report
 
 Requirements
 ------------
@@ -39,71 +43,73 @@ Project Structure
 Usage
 -----
 
-Run the script from the project folder:
+The analyzer can accept up to two command-line arguments:
+
+    python3 log_analyzer.py [log_file_path] [keyword]
+
+
+
+In its base form, the analyzer uses the default sample log file:
 
     python3 log_analyzer.py
 
-When prompted, press Enter to analyze the default sample log:
+This analyzes:
 
     sample-logs/server.log
 
-You can also enter a custom log file path.
 
-Example Output
---------------
 
-Log Analysis Report
-===================
+If the argument is an existing file, the analyzer treats it as the log file path:
 
-File Analyzed: sample-logs/server.log
-Generated At: 2026-05-08 13:45:10
+    python3 log_analyzer.py sample-logs/server.log
 
-Summary
--------
-Total Lines: 20
-Valid Log Lines: 19
-Malformed Lines: 1
 
-Severity Counts
----------------
-INFO: 9
-WARNING: 4
-ERROR: 6
+If the argument is not an existing file, the analyzer treats it as a keyword and searches the default sample log:
 
-Most Common Error
------------------
-Database connection failed: 3 times
+    python3 log_analyzer.py database
 
-Time Range
-----------
-First Timestamp: 2026-05-08 10:00:01
-Last Timestamp: 2026-05-08 10:18:22
 
-Malformed Lines
----------------
-Line 16: BAD LOG LINE WITHOUT TIMESTAMP
+
+If two arguments are given, the first argument is treated as the log file path and the second argument is treated as the keyword:
+
+    python3 log_analyzer.py sample-logs/server.log database
+
+In that case, the analyzer reads sample-logs/server.log and searches valid log entries for the keyword "database".
+
 
 Notes
 -----
 
-This project uses a simple log format:
+This project uses a simple fixed log format so the parser can clearly validate each line.
 
-    YYYY-MM-DD HH:MM:SS LEVEL Message
+The keyword search checks valid parsed log entries. It searches across the timestamp, severity level, and message text.
 
-Supported severity levels:
+Malformed lines are not included in keyword search results because they do not have a valid timestamp, severity level, and message structure.
 
-    INFO
-    WARNING
-    ERROR
+Generated Reports
+-----------------
 
-Lines that do not match the expected format are counted as malformed.
+Each run saves a timestamped report inside:
+
+    analysis-reports/
+
+Example generated filename:
+
+    log_analysis_2026-05-08_130512.txt
+
+The repository includes:
+
+    analysis-reports/example_report.txt
+
+Generated timestamp reports are ignored by .gitignore so the repository does not fill up with repeated output files.
 
 Future Improvements
 -------------------
 
-- Add command-line arguments instead of interactive input
-- Export analysis results to JSON
-- Support additional severity levels such as DEBUG and CRITICAL
-- Add filtering by date range
-- Add search by keyword
+- Add JSON export
+- Add command-line flags such as --file and --keyword
+- Add date range filtering
+- Add severity-level filtering
+- Add summary percentages for each severity level
 - Add unit tests for log parsing
+- Add support for additional log formats
