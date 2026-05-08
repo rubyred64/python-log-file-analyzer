@@ -1,0 +1,45 @@
+Log Analysis Report
+===================
+
+File Analyzed: sample-logs/server.log
+Generated At: 2026-05-08 13:02:13
+
+Summary
+-------
+Total Lines: 20
+Valid Log Lines: 19
+Malformed Lines: 1
+
+Severity Counts
+---------------
+DEBUG: 0
+INFO: 9
+WARNING: 4
+ERROR: 6
+CRITICAL: 0
+
+Most Common Error
+-----------------
+Database connection failed: 3 times
+
+Most Common Critical Event
+--------------------------
+No critical events found
+
+Time Range
+----------
+First Timestamp: 2026-05-08 10:00:01
+Last Timestamp: 2026-05-08 10:18:22
+
+Keyword Search
+--------------
+Keyword: database
+Matches: 3
+
+Line 5: 2026-05-08 10:04:21 ERROR Database connection failed
+Line 6: 2026-05-08 10:05:03 ERROR Database connection failed
+Line 13: 2026-05-08 10:11:12 ERROR Database connection failed
+
+Malformed Lines
+---------------
+Line 16: BAD LOG LINE WITHOUT TIMESTAMP

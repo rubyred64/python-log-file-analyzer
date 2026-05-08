@@ -1,0 +1,20 @@
+2026-05-08 10:00:01 INFO Server startup complete
+2026-05-08 10:01:15 INFO User login successful: USER
+2026-05-08 10:02:44 WARNING High memory usage detected
+2026-05-08 10:03:10 INFO Health check completed
+2026-05-08 10:04:21 ERROR Database connection failed
+2026-05-08 10:05:03 ERROR Database connection failed
+2026-05-08 10:05:49 WARNING Slow API response detected
+2026-05-08 10:06:22 INFO User logout successful: USER
+2026-05-08 10:07:30 ERROR API request timed out
+2026-05-08 10:08:11 INFO Scheduled backup started
+2026-05-08 10:09:27 INFO Scheduled backup completed
+2026-05-08 10:10:40 WARNING Disk usage above 80 percent
+2026-05-08 10:11:12 ERROR Database connection failed
+2026-05-08 10:12:33 INFO Cache cleared successfully
+2026-05-08 10:13:57 ERROR Authentication service unavailable
+BAD LOG LINE WITHOUT TIMESTAMP
+2026-05-08 10:15:14 INFO User login successful: admin
+2026-05-08 10:16:45 WARNING High CPU usage detected
+2026-05-08 10:17:01 ERROR API request timed out
+2026-05-08 10:18:22 INFO Server health check passed
