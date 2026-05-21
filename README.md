@@ -47,8 +47,6 @@ The analyzer can accept up to two command-line arguments:
 
     python3 log_analyzer.py [log_file_path] [keyword]
 
-
-
 In its base form, the analyzer uses the default sample log file:
 
     python3 log_analyzer.py
@@ -57,18 +55,13 @@ This analyzes:
 
     sample-logs/server.log
 
-
-
 If the argument is an existing file, the analyzer treats it as the log file path:
 
     python3 log_analyzer.py sample-logs/server.log
 
-
 If the argument is not an existing file, the analyzer treats it as a keyword and searches the default sample log:
 
     python3 log_analyzer.py database
-
-
 
 If two arguments are given, the first argument is treated as the log file path and the second argument is treated as the keyword:
 
@@ -76,11 +69,18 @@ If two arguments are given, the first argument is treated as the log file path a
 
 In that case, the analyzer reads sample-logs/server.log and searches valid log entries for the keyword "database".
 
-
 Notes
 -----
 
 This project uses a simple fixed log format so the parser can clearly validate each line.
+
+Expected log format:
+
+    YYYY-MM-DD HH:MM:SS LEVEL message text
+
+Example valid log line:
+
+    2026-05-08 13:05:12 ERROR Database connection failed
 
 The keyword search checks valid parsed log entries. It searches across the timestamp, severity level, and message text.
 
